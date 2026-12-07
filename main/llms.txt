@@ -1,0 +1,36 @@
+# MiniWoB++
+
+> MiniWoB++ is a collection of over 100 web interaction environments for reinforcement learning, along with JavaScript and Python interfaces. Each environment is a small web page with a task described in natural language (e.g., "Click button ONE."), run in a real browser through Selenium and exposed through the Gymnasium API.
+
+Key points for using MiniWoB++:
+
+- Install with `pip install miniwob`. The environments need Chrome or Chromium and a matching ChromeDriver on the `PATH`.
+- Register the environments and create one by its ID, `miniwob/<task>-v1`: `import gymnasium; import miniwob; gymnasium.register_envs(miniwob); env = gymnasium.make("miniwob/click-test-2-v1", render_mode="human")`. Call `env.close()` to shut down the browser.
+- Observations are dictionaries with the task instruction (`utterance`), key-value `fields` extracted from it, a `screenshot` and the visible `dom_elements`.
+- Actions are created with `env.unwrapped.create_action(ActionTypes.<TYPE>, ...)`, using action types from `miniwob.action.ActionTypes` such as `CLICK_ELEMENT`, `CLICK_COORDS`, `TYPE_TEXT` and `PRESS_KEY`.
+- The reward is 0 during the episode and between -1 and 1 when it terminates; by default positive rewards are scaled by the remaining time, which a `reward_processor` (e.g., `miniwob.reward.get_binary_reward`) can change.
+
+Every page is also available as markdown by replacing the trailing `/` of its URL with `.md` (e.g., https://miniwob.farama.org/content/basic_usage.md), as linked below. These URLs are for the latest release; the docs for the main branch and older releases are at `https://miniwob.farama.org/main/` and `https://miniwob.farama.org/v<version>/`.
+
+## Introduction
+
+- [Getting Started](https://miniwob.farama.org/content/getting_started.md): Installing MiniWoB++, Chrome/Chromium and ChromeDriver
+- [Basic Usage](https://miniwob.farama.org/content/basic_usage.md): A complete example, environment initialization, and the reset and step loop
+
+## API
+
+- [Observation Space](https://miniwob.farama.org/content/observation_space.md): The observation dictionary and the properties of DOM elements
+- [Action Space](https://miniwob.farama.org/content/action_space.md): Supported action types, action space configuration and presets, and the action object
+- [Reward](https://miniwob.farama.org/content/reward.md): The reward range, the time penalty and reward processors
+
+## Environments
+
+- [Viewing the Environments](https://miniwob.farama.org/content/viewing.md): Serving the task pages locally to view them in a browser
+- [Environments List](https://miniwob.farama.org/environments/list.md): All tasks, grouped into original, no-delay, additional, debug, flight search, hidden test and excluded tasks; each task has its own page (e.g., [click-test-2](https://miniwob.farama.org/environments/click-test-2.md), [book-flight](https://miniwob.farama.org/environments/book-flight.md), [email-inbox](https://miniwob.farama.org/environments/email-inbox.md))
+- [Creating a Custom Environment](https://miniwob.farama.org/content/custom_environment.md): Creating a new task HTML page and registering it
+- [JavaScript API](https://miniwob.farama.org/content/javascript_api.md): The JavaScript utilities available to the task pages
+- [Demonstrations](https://miniwob.farama.org/content/demonstrations.md): Human demonstrations recorded on Mechanical Turk
+
+## Optional
+
+- [Source code](https://github.com/Farama-Foundation/miniwob-plusplus)
