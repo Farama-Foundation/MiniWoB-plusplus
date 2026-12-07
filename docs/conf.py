@@ -78,3 +78,11 @@ html_theme_options = {
 html_static_path = ["_static"]
 html_extra_path = ["demos"]
 html_css_files = []
+
+
+# -- Link check (`python docs/_scripts/linkcheck.py`) ---------------------------
+
+linkcheck_timeout = 30
+linkcheck_retries = 2
+# GitHub renders line and heading anchors with JavaScript, so they can't be checked
+linkcheck_anchors_ignore_for_url = [r"https://github\.com/"]
