@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://miniwob.farama.org/sitemap.xml

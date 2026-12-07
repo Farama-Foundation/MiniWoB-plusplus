@@ -3,3 +3,5 @@ myst-parser
 celshast
 pandas
 tabulate
+sphinx-sitemap>=2.6
+sphinx-markdown-builder>=0.6
