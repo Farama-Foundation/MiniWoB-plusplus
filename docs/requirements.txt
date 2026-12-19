@@ -1,6 +1,6 @@
-sphinx
+sphinx>=9
 myst-parser
-celshast
+celshast>=0.0.4
 pandas
 tabulate
 sphinx-sitemap>=2.6
